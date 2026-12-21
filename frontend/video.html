@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Watch Video | Video AI</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="app">
+
+        <!-- =================================================
+             SHARED SIDEBAR
+        ================================================== -->
+
+        <div id="sidebar"></div>
+
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="page-main">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <h1 id="videoTitle">
+                        Video
+                    </h1>
+
+                    <p
+                        id="videoSubtitle"
+                        class="subtitle"
+                    >
+                        Watch your uploaded video.
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <a
+                        href="dashboard.html"
+                        class="btn btn-secondary"
+                    >
+                        Back to Dashboard
+                    </a>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =================================================
+                 VIDEO PLAYER
+            ================================================== -->
+
+            <section class="content-card video-player-card">
+
+                <div class="video-player-wrapper">
+
+                    <video
+                        id="videoPlayer"
+                        class="video-player"
+                        controls
+                        preload="metadata"
+                    >
+                        Your browser does not support
+                        HTML5 video.
+                    </video>
+
+                </div>
+
+
+                <!-- Video information -->
+
+                <div
+                    id="videoInformation"
+                    class="video-information"
+                ></div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 QUICK ACTIONS
+            ================================================== -->
+
+            <section class="content-card">
+
+                <div class="content-card-header">
+
+                    <div>
+
+                        <h2>
+                            Video Knowledge
+                        </h2>
+
+                        <p>
+                            Explore the transcript and use AI
+                            to understand this video.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="videoActions"
+                    class="video-actions"
+                >
+
+                    <a
+                        id="transcriptButton"
+                        href="#"
+                        class="btn btn-secondary"
+                    >
+                        View Transcript
+                    </a>
+
+
+                    <a
+                        id="chatButton"
+                        href="#"
+                        class="btn btn-primary"
+                    >
+                        Chat with Video
+                    </a>
+
+
+                    <a
+                        id="notesButton"
+                        href="#"
+                        class="btn btn-secondary"
+                    >
+                        AI Lecture Notes
+                    </a>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ERROR / STATUS
+            ================================================== -->
+
+            <div
+                id="videoMessage"
+                class="dashboard-message"
+            ></div>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/config.js"></script>
+
+    <script src="js/common.js"></script>
+
+    <script src="js/sidebar.js"></script>
+
+    <script src="js/video.js"></script>
+
+</body>
+
+</html>

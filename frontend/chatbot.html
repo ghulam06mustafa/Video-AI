@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Chat with Video | Video AI</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="app">
+
+        <!-- =================================================
+             SHARED SIDEBAR
+        ================================================== -->
+
+        <div id="sidebar"></div>
+
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="page-main">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <h1 id="chatVideoTitle">
+                        Chat with Video
+                    </h1>
+
+                    <p
+                        id="chatVideoSubtitle"
+                        class="subtitle"
+                    >
+                        Ask questions and get answers from
+                        your video.
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <a
+                        id="chatTranscriptButton"
+                        href="#"
+                        class="btn btn-secondary"
+                    >
+                        Transcript
+                    </a>
+
+
+                    <a
+                        id="chatNotesButton"
+                        href="#"
+                        class="btn btn-secondary"
+                    >
+                        AI Notes
+                    </a>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =================================================
+                 CHAT CARD
+            ================================================== -->
+
+            <section class="content-card chatbot-card">
+
+
+                <!-- =================================================
+                     CHAT HEADER
+                ================================================== -->
+
+                <div class="content-card-header">
+
+                    <div>
+
+                        <h2>
+                            Video Knowledge Assistant
+                        </h2>
+
+                        <p>
+                            Ask questions about the content
+                            of this video.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MESSAGES
+                ================================================== -->
+
+                <div
+                    id="chatMessages"
+                    class="chat-messages"
+                >
+
+                    <div class="chat-message assistant">
+
+                        <div class="message-avatar">
+                            AI
+                        </div>
+
+                        <div class="message-content">
+
+                            <div class="message-bubble">
+
+                                Hello! Ask me anything about
+                                this video.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CHAT INPUT
+                ================================================== -->
+
+                <form
+                    id="chatForm"
+                    class="chat-input-area"
+                >
+
+                    <textarea
+                        id="chatInput"
+                        class="chat-input"
+                        rows="1"
+                        placeholder="Ask a question about this video..."
+                        autocomplete="off"
+                    ></textarea>
+
+
+                    <button
+                        type="submit"
+                        id="chatSendButton"
+                        class="btn btn-primary"
+                    >
+                        Send
+                    </button>
+
+                </form>
+
+
+                <div class="chat-input-hint">
+                    Answers are generated using the knowledge
+                    contained in this video.
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 STATUS MESSAGE
+            ================================================== -->
+
+            <div
+                id="chatMessage"
+                class="dashboard-message"
+            ></div>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/config.js"></script>
+
+    <script src="js/common.js"></script>
+
+    <script src="js/sidebar.js"></script>
+
+    <script src="js/chatbot.js"></script>
+
+</body>
+
+</html>

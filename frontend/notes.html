@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Lecture Notes | Video AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <div id="sidebar"></div>
+
+        <main class="page-main">
+            <header class="page-header">
+                <div>
+                    <h1 id="notesVideoTitle">AI Lecture Notes</h1>
+                    <p id="notesSubtitle" class="subtitle">
+                        Your saved study material for this video.
+                    </p>
+                </div>
+
+                <div class="header-actions">
+                    <a id="notesTranscriptButton" href="#" class="btn btn-secondary">
+                        Transcript
+                    </a>
+                    <a id="notesChatButton" href="#" class="btn btn-secondary">
+                        Chat with Video
+                    </a>
+                </div>
+            </header>
+
+            <section class="content-card notes-generator-card">
+                <div class="content-card-header">
+                    <div>
+                        <h2>AI Study Material</h2>
+                        <p>
+                            View saved lecture notes, key points, and transcript references.
+                        </p>
+                    </div>
+
+                    <button id="generateNotesButton"
+                            type="button"
+                            class="btn btn-primary">
+                        Generate AI Notes
+                    </button>
+                </div>
+
+                <div id="notesGenerationStatus" class="notes-generation-status"></div>
+            </section>
+
+            <section id="notesContainer" class="notes-container">
+                <div class="content-card">
+                    <div class="empty-state">Loading saved notes...</div>
+                </div>
+            </section>
+
+            <div id="notesMessage" class="dashboard-message"></div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/notes.js"></script>
+</body>
+</html>

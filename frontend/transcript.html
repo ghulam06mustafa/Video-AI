@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Transcript | Video AI</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="app">
+
+        <!-- =================================================
+             SHARED SIDEBAR
+        ================================================== -->
+
+        <div id="sidebar"></div>
+
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="page-main">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <h1 id="transcriptTitle">
+                        Transcript
+                    </h1>
+
+                    <p
+                        id="transcriptSubtitle"
+                        class="subtitle"
+                    >
+                        View and navigate through the video transcript.
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <a
+                        id="watchVideoButton"
+                        href="#"
+                        class="btn btn-secondary"
+                    >
+                        Watch Video
+                    </a>
+
+
+                    <a
+                        id="chatVideoButton"
+                        href="#"
+                        class="btn btn-primary"
+                    >
+                        Chat with Video
+                    </a>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =================================================
+                 TRANSCRIPT LAYOUT
+            ================================================== -->
+
+            <section class="transcript-layout">
+
+
+                <!-- =================================================
+                     VIDEO
+                ================================================== -->
+
+                <div class="content-card transcript-video-card">
+
+                    <div class="content-card-header">
+
+                        <div>
+
+                            <h2>
+                                Video
+                            </h2>
+
+                            <p>
+                                Play the video and follow the transcript.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="video-player-wrapper">
+
+                        <video
+                            id="transcriptVideo"
+                            class="video-player"
+                            controls
+                            preload="metadata"
+                        >
+                            Your browser does not support
+                            HTML5 video.
+                        </video>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TRANSCRIPT
+                ================================================== -->
+
+                <div class="content-card transcript-card">
+
+                    <div class="content-card-header">
+
+                        <div>
+
+                            <h2>
+                                Transcript
+                            </h2>
+
+                            <p>
+                                Click any section to jump to that
+                                point in the video.
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            id="transcriptSegmentCount"
+                            class="transcript-count"
+                        >
+                            0 segments
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="transcriptContainer"
+                        class="transcript-container"
+                    >
+
+                        <div class="empty-state">
+
+                            Loading transcript...
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 STATUS MESSAGE
+            ================================================== -->
+
+            <div
+                id="transcriptMessage"
+                class="dashboard-message"
+            ></div>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/config.js"></script>
+
+    <script src="js/common.js"></script>
+
+    <script src="js/sidebar.js"></script>
+
+    <script src="js/transcript.js"></script>
+
+</body>
+
+</html>

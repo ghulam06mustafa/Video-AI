@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Video | Video AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .upload-source-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .upload-source-button {
+            flex: 1;
+            min-width: 180px;
+            padding: 14px 18px;
+            border: 1px solid #e3def5;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #514875;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .upload-source-button:hover {
+            border-color: #a995e8;
+        }
+
+        .upload-source-button.active {
+            background: #f3efff;
+            border-color: #a995e8;
+            color: #6949b8;
+        }
+
+        .upload-source-panel {
+            padding: 22px;
+            border: 1px solid #e8e2f5;
+            border-radius: 14px;
+            background: #ffffff;
+        }
+
+        .upload-source-panel[hidden] {
+            display: none !important;
+        }
+
+        .youtube-url-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #ddd6ed;
+            border-radius: 10px;
+            font: inherit;
+            background: #ffffff;
+            color: #302747;
+        }
+
+        .youtube-url-input:focus {
+            outline: 2px solid #c9baf5;
+            border-color: #a995e8;
+        }
+
+        .upload-source-help {
+            margin-top: 8px;
+            color: #777087;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .upload-divider {
+            margin: 22px 0;
+            border: 0;
+            border-top: 1px solid #eee9f6;
+        }
+
+        .upload-message {
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            .upload-source-panel {
+                padding: 15px;
+            }
+
+            .upload-source-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <div id="sidebar"></div>
+
+        <main class="page-main">
+            <header class="page-header">
+                <div>
+                    <h1>Upload Video</h1>
+                    <p class="subtitle">
+                        Upload a lecture or import a YouTube video
+                        to build your AI-powered knowledge base.
+                    </p>
+                </div>
+            </header>
+
+            <section class="content-card upload-card">
+                <div class="content-card-header">
+                    <div>
+                        <h2>Add a Video</h2>
+                        <p>Choose a local file or paste a YouTube link.</p>
+                    </div>
+                </div>
+
+                <div class="upload-source-options">
+                    <button
+                        type="button"
+                        class="upload-source-button active"
+                        data-upload-mode="file"
+                        aria-pressed="true"
+                    >
+                        ↑ Upload Video File
+                    </button>
+
+                    <button
+                        type="button"
+                        class="upload-source-button"
+                        data-upload-mode="youtube"
+                        aria-pressed="false"
+                    >
+                        ▶ Import from YouTube
+                    </button>
+                </div>
+
+                <form id="uploadForm" class="upload-form">
+                    <section
+                        id="localUploadPanel"
+                        class="upload-source-panel"
+                    >
+                        <div class="form-group">
+                            <label for="videoFile" class="form-label">
+                                Video File
+                            </label>
+
+                            <div class="file-upload-area">
+                                <input
+                                    type="file"
+                                    id="videoFile"
+                                    name="file"
+                                    accept="video/*"
+                                    hidden
+                                >
+
+                                <label
+                                    for="videoFile"
+                                    class="file-upload-label"
+                                >
+                                    <span class="upload-icon">↑</span>
+                                    <span class="upload-title">
+                                        Choose a video file
+                                    </span>
+                                    <span class="upload-description">
+                                        MP4, AVI, MOV, MKV and other
+                                        supported video formats
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div
+                                id="selectedFileName"
+                                class="selected-file-name"
+                            ></div>
+                        </div>
+                    </section>
+
+                    <section
+                        id="youtubeUploadPanel"
+                        class="upload-source-panel"
+                        hidden
+                    >
+                        <div class="form-group">
+                            <label for="youtubeUrl" class="form-label">
+                                YouTube Video URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="youtubeUrl"
+                                class="youtube-url-input"
+                                placeholder="https://www.youtube.com/watch?v=..."
+                                autocomplete="url"
+                            >
+
+                            <p class="upload-source-help">
+                                Paste a public YouTube video link.
+                                The video will be downloaded and processed
+                                using the existing AI pipeline.
+                                Playlists and private or restricted videos
+                                are not supported.
+                            </p>
+                        </div>
+                    </section>
+
+                    <div
+                        id="uploadProgress"
+                        class="upload-progress"
+                        style="display: none;"
+                    >
+                        <div class="upload-progress-track">
+                            <div
+                                id="uploadProgressBar"
+                                class="upload-progress-bar"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div
+                        id="uploadMessage"
+                        class="upload-message"
+                        style="display: none;"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                    <div class="form-actions">
+                        <a
+                            href="dashboard.html"
+                            class="btn btn-secondary"
+                        >
+                            Cancel
+                        </a>
+
+                        <button
+                            type="submit"
+                            id="uploadButton"
+                            class="btn btn-primary"
+                        >
+                            Upload Video
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="content-card">
+                <div class="content-card-header">
+                    <div>
+                        <h2>What happens after adding a video?</h2>
+                        <p>
+                            Both upload methods use the same AI processing
+                            pipeline.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="upload-steps">
+                    <div class="upload-step">
+                        <div class="upload-step-number">1</div>
+                        <div>
+                            <h3>Upload or Import</h3>
+                            <p>
+                                Select a local video or import a YouTube
+                                video.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="upload-step">
+                        <div class="upload-step-number">2</div>
+                        <div>
+                            <h3>Transcription</h3>
+                            <p>
+                                Whisper converts speech into a searchable
+                                transcript.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="upload-step">
+                        <div class="upload-step-number">3</div>
+                        <div>
+                            <h3>Knowledge Processing</h3>
+                            <p>
+                                The transcript is prepared for semantic
+                                search and RAG.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="upload-step">
+                        <div class="upload-step-number">4</div>
+                        <div>
+                            <h3>AI Knowledge</h3>
+                            <p>
+                                Ask questions and generate AI-powered
+                                lecture notes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>
